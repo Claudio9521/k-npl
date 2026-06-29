@@ -12,3 +12,4 @@ python-dotenv>=1.0
 djangorestframework-simplejwt>=5.3
 
 python-keycloak>=3.7.0
+python-jose[cryptography]
