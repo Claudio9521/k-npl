@@ -69,7 +69,7 @@ OIDC_OP_AUTHORIZATION_ENDPOINT = "http://localhost:8080/realms/k-npl/protocol/op
 OIDC_OP_TOKEN_ENDPOINT = "http://localhost:8080/realms/k-npl/protocol/openid-connect/token"
 OIDC_OP_USER_ENDPOINT = "http://localhost:8080/realms/k-npl/protocol/openid-connect/userinfo"
 OIDC_OP_JWKS_ENDPOINT = "http://localhost:8080/realms/k-npl/protocol/openid-connect/certs"
-
+STATIC_URL = "static/"
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",

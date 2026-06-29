@@ -1,11 +1,17 @@
 from rest_framework.authentication import BaseAuthentication
 from rest_framework.exceptions import AuthenticationFailed
-from jose import jwt
 import requests
+import os
 
-KEYCLOAK_SERVER = "http://localhost:8080"
-REALM = "k-npl"
-CLIENT_ID = "angular-app"
+try:
+    from jose import jwt
+except ImportError:
+    jwt = None
+
+
+KEYCLOAK_SERVER = os.getenv("KEYCLOAK_SERVER")
+REALM = os.getenv("KEYCLOAK_REALM", "k-npl")
+
 
 class KeycloakAuthentication(BaseAuthentication):
 
@@ -14,6 +20,9 @@ class KeycloakAuthentication(BaseAuthentication):
         return requests.get(url).json()
 
     def authenticate(self, request):
+
+        if jwt is None:
+            raise AuthenticationFailed("JWT library missing")
 
         auth = request.headers.get("Authorization")
 
