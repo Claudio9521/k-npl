@@ -1,0 +1,14 @@
+Django>=4.2,<6.0
+djangorestframework>=3.14
+
+gunicorn>=21.2
+
+PyMySQL>=1.1.0
+
+django-cors-headers>=4.3
+
+python-dotenv>=1.0
+
+djangorestframework-simplejwt>=5.3
+
+python-keycloak>=3.7.0
