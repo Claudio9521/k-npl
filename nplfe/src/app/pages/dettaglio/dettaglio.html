@@ -1,0 +1,20 @@
+<div *ngIf="sofferenza" class="detail-table-wrapper">
+
+  <h3>Dettaglio Sofferenza</h3>
+
+  <table class="detail-table">
+
+    <tr><td>OID</td><td>{{ sofferenza.oid }}</td></tr>
+    <tr><td>NDG</td><td>{{ sofferenza.ndg }}</td></tr>
+    <tr><td>Stato</td><td>{{ sofferenza.stato }}</td></tr>
+    <tr><td>Originator</td><td>{{ sofferenza.originator }}</td></tr>
+    <tr><td>Note</td><td>{{ sofferenza.note }}</td></tr>
+    <tr><td>Tipo credito</td><td>{{ sofferenza.tipo_credito }}</td></tr>
+    <tr>
+      <td>Totale credito</td>
+      <td>{{ sofferenza.totale_credito | number:'1.2-2' }} €</td>
+    </tr>
+
+  </table>
+
+</div>

@@ -1,0 +1,204 @@
+
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #1f2937;
+}
+
+.logout {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.toolbar-card,
+.form-card,
+.table-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.toolbar input {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+}
+
+.toolbar button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #e5e7eb;
+  transition: 0.2s;
+}
+
+.toolbar button:hover {
+  background: #d1d5db;
+}
+
+.toolbar .primary {
+  background: #1d4ed8;
+  color: white;
+}
+
+.toolbar .primary:hover {
+  background: #1e40af;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.form-grid input {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.form-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.save {
+  background: #1d4ed8;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.save:hover {
+  background: #1e40af;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.table-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* TABLE BASE */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+/* HEADER */
+.styled-table thead th {
+  background: #f3f4f6;
+  text-align: left;
+  padding: 10px;
+  color: #374151;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* CELLS */
+.styled-table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #f1f1f1;
+  color: #111827;
+}
+
+/* =========================
+   🔥 HOVER RIGHE (QUI ERA IL PROBLEMA)
+========================= */
+table tbody tr:hover {
+  background: #eef4ff !important;
+}
+.styled-table tbody tr {
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+}
+
+.styled-table tbody tr:hover {
+  background-color: #eef4ff;
+}
+
+/* colonna azioni più visibile */
+.actions button {
+  margin-right: 5px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.actions button:hover {
+  transform: scale(1.2);
+}
+
+/* =========================
+   MONEY STYLE
+========================= */
+
+.money {
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty {
+  padding: 20px;
+  text-align: center;
+  color: #6b7280;
+}

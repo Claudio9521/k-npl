@@ -1,0 +1,207 @@
+.container {
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background: #f6f7fb;
+  min-height: 100vh;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* =======================
+   TOOLBAR
+======================= */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.toolbar input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.2s;
+  background: #fff;
+}
+
+.toolbar input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.toolbar button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.toolbar button:hover {
+  background: #3730a3;
+}
+
+/* =======================
+   LAYOUT
+======================= */
+.layout {
+  display: flex;
+  gap: 18px;
+}
+
+/* =======================
+   TABLE CARD
+======================= */
+.table-container {
+  flex: 2;
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  text-align: left;
+  font-size: 13px;
+  color: #666;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 14px;
+  color: #333;
+}
+
+tbody tr {
+  transition: 0.2s;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* =======================
+   BOTTONI AZIONI
+======================= */
+td button {
+  border: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 6px;
+  font-size: 13px;
+}
+
+td button:first-child {
+  background: #f59e0b;
+  color: white;
+}
+
+td button:last-child {
+  background: #ef4444;
+  color: white;
+}
+
+/* =======================
+   FORM CARD
+======================= */
+.form-container {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  height: fit-content;
+}
+
+.form-container h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: #111;
+}
+
+.form-container input,
+.form-container textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.form-container textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* =======================
+   FORM BUTTONS
+======================= */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.buttons button:first-child {
+  background: #4f46e5;
+  color: white;
+}
+
+.buttons button:first-child:hover {
+  background: #3730a3;
+}
+
+.buttons .cancel {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.buttons .cancel:hover {
+  background: #d1d5db;
+}
+
+/* =======================
+   EMPTY STATE
+======================= */
+.empty {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}

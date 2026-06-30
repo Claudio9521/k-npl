@@ -1,0 +1,80 @@
+<div class="container">
+
+  <h2>📄 Titoli</h2>
+
+  <!-- SEARCH -->
+  <div class="toolbar">
+    <input
+      type="text"
+      [(ngModel)]="filter"
+      placeholder="Cerca numero o codice..."
+    />
+    <button (click)="resetForm()">+ Nuovo Titolo</button>
+  </div>
+
+  <div class="layout">
+
+    <!-- LISTA -->
+    <div class="table-container">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Numero</th>
+            <th>Codice</th>
+            <th>GBV</th>
+            <th>Credito</th>
+            <th>Note</th>
+            <th>Azioni</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let t of filtered">
+            <td>{{ t.numero_titolo }}</td>
+            <td>{{ t.codice }}</td>
+            <td>{{ t.gbv }}</td>
+            <td>{{ t.credito_lordo }}</td>
+            <td>{{ t.note }}</td>
+
+            <td>
+              <button (click)="edit(t)">✏️</button>
+              <button (click)="remove(t.oid)">🗑️</button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <div *ngIf="filtered.length === 0" class="empty">
+        Nessun titolo trovato
+      </div>
+
+    </div>
+
+    <!-- FORM -->
+    <div class="form-container">
+
+      <h3>{{ editMode ? 'Modifica Titolo' : 'Nuovo Titolo' }}</h3>
+
+      <input [(ngModel)]="form.numero_titolo" placeholder="Numero titolo" />
+      <input [(ngModel)]="form.codice" placeholder="Codice" />
+      <input [(ngModel)]="form.gbv" type="number" placeholder="GBV" />
+      <input [(ngModel)]="form.credito_lordo" type="number" placeholder="Credito Lordo" />
+
+      <textarea [(ngModel)]="form.note" placeholder="Note"></textarea>
+
+      <div class="buttons">
+        <button (click)="save()">
+          {{ editMode ? 'Aggiorna' : 'Salva' }}
+        </button>
+
+        <button (click)="resetForm()" class="cancel">
+          Reset
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

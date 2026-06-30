@@ -1,0 +1,78 @@
+.detail-card {
+  padding: 20px;
+  background: #f5f7fb;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.detail-card h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2d3d;
+}
+
+/* TABS BAR */
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* TAB ITEM */
+.tabs a {
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: #4a5568;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+/* HOVER */
+.tabs a:hover {
+  background: #eef4ff;
+  color: #1d4ed8;
+}
+
+/* ACTIVE TAB */
+.tabs a.active {
+  background: #1d4ed8;
+  color: white;
+  font-weight: 600;
+}
+
+/* CONTENT AREA */
+router-outlet + * {
+  margin-top: 20px;
+}
+
+/* DETAIL TABLE STYLE (per tab dettaglio) */
+.detail-table-wrapper {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.detail-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.detail-table td:first-child {
+  font-weight: 600;
+  color: #555;
+  width: 200px;
+}

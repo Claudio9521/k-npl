@@ -1,0 +1,68 @@
+<h2>👥 Soggetti</h2>
+
+<!-- SEARCH -->
+<input
+  type="text"
+  placeholder="Cerca per nome, CF, P.IVA"
+  [(ngModel)]="filter"
+/>
+
+<hr>
+
+<!-- FORM -->
+<div class="form">
+
+  <input placeholder="Nominativo" [(ngModel)]="form.nominativo">
+  <input placeholder="Nome" [(ngModel)]="form.nome">
+  <input placeholder="Cognome" [(ngModel)]="form.cognome">
+  <input placeholder="Codice Fiscale" [(ngModel)]="form.codice_fiscale">
+  <input placeholder="Partita IVA" [(ngModel)]="form.partita_iva">
+  <input placeholder="Email" [(ngModel)]="form.email">
+  <input placeholder="Telefono" [(ngModel)]="form.telefono">
+
+  <button (click)="save()">
+    💾 Salva
+  </button>
+
+  <button *ngIf="editMode" (click)="resetForm()">
+    ❌ Annulla
+  </button>
+
+</div>
+
+<hr>
+
+<!-- TABLE -->
+<table class="table">
+
+  <thead>
+    <tr>
+      <th>Azioni</th>
+      <th>OID</th>
+      <th>Nominativo</th>
+      <th>CF</th>
+      <th>P.IVA</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let s of filtered" class="row">
+
+      <td>
+        <button (click)="edit(s)">✏️</button>
+        <button (click)="remove(s.oid)">🗑</button>
+      </td>
+
+      <td>{{ s.oid }}</td>
+      <td>{{ s.nominativo }}</td>
+      <td>{{ s.codice_fiscale }}</td>
+      <td>{{ s.partita_iva }}</td>
+      <td>{{ s.email }}</td>
+
+    </tr>
+
+  </tbody>
+
+</table>

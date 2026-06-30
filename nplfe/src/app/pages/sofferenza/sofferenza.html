@@ -1,0 +1,116 @@
+<!-- HEADER -->
+<div class="page-header">
+
+  <h2>📊 Sofferenze</h2>
+
+  <button class="logout" (click)="logout()">
+    🚪 Logout
+  </button>
+
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar-card">
+
+  <div class="toolbar">
+
+    <input
+      type="number"
+      placeholder="Filtra per OID"
+      [(ngModel)]="filterOid"
+      name="filterOid"
+    />
+
+    <button (click)="searchByOid()">🔍 Cerca</button>
+    <button (click)="reset()">♻ Reset</button>
+
+    <button class="primary" (click)="startNew()">
+      ➕ Nuova Sofferenza
+    </button>
+
+  </div>
+
+</div>
+
+<!-- FORM (solo se serve) -->
+<div class="form-card" *ngIf="true">
+
+  <h3>
+    {{ editMode ? '✏️ Modifica Sofferenza' : '➕ Nuova Sofferenza' }}
+  </h3>
+
+  <div class="form-grid">
+
+    <input placeholder="NDG" [(ngModel)]="form.ndg">
+    <input placeholder="Stato" [(ngModel)]="form.stato">
+    <input placeholder="Originator" [(ngModel)]="form.originator">
+    <input placeholder="Note" [(ngModel)]="form.note">
+    <input placeholder="Tipo credito" [(ngModel)]="form.tipo_credito">
+    <input placeholder="Totale credito" [(ngModel)]="form.totale_credito">
+
+  </div>
+
+  <div class="form-actions">
+
+    <button class="save" (click)="save()">
+      💾 Salva
+    </button>
+
+    <button *ngIf="editMode" (click)="startNew()">
+      ❌ Annulla
+    </button>
+
+  </div>
+
+</div>
+
+<!-- TABLE CARD -->
+<div class="table-card">
+
+  <div class="table-header">
+    <h3>Elenco Sofferenze</h3>
+    <span>{{ sofferenze.length }} record</span>
+  </div>
+
+  <table class="styled-table">
+
+    <thead>
+      <tr>
+        <th>Azioni</th>
+        <th>OID</th>
+        <th>NDG</th>
+        <th>Stato</th>
+        <th>Originator</th>
+        <th>Note</th>
+        <th>Tipo credito</th>
+        <th>Totale credito</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let s of sofferenze">
+
+        <td class="actions">
+
+          <button (click)="edit(s)">✏️</button>
+          <button (click)="remove(s.oid)">🗑</button>
+          <button (click)="openDetail(s.oid)">👁️</button>
+
+        </td>
+
+        <td>{{ s.oid }}</td>
+        <td>{{ s.ndg }}</td>
+        <td>{{ s.stato }}</td>
+        <td>{{ s.originator }}</td>
+        <td>{{ s.note }}</td>
+        <td>{{ s.tipo_credito }}</td>
+        <td class="money">
+          {{ s.totale_credito | number:'1.2-2' }} €
+        </td>
+
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
